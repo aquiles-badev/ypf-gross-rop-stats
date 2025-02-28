@@ -56,7 +56,7 @@ export const COLUMNS: Column<SectionInfo>[] = [
     name: 'Gross ROP (m/h)',
     formatValue: data =>
       isNumber(data?.grossRop)
-        ? round(convertValue(data?.grossRop, 'fluidVelocity', 'ft/min', 'm/min') / 60, 2)
+        ? convertValue(data?.grossRop * 60, 'fluidVelocity', 'ft/min', 'm/min', 2)
         : null,
   },
 ];
