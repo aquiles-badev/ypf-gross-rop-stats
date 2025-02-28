@@ -1,0 +1,16 @@
+.header {
+  color: var(--palette-primary-text-6) !important;
+  font-size: .875em !important;
+  font-weight: 500 !important;
+  line-height: .875em !important;
+}
+
+.value {
+  text-align: right !important;
+  font-size: 1em !important;
+  line-height: 1em !important;
+}
+
+.alignRight {
+  text-align: right !important;
+}

@@ -1,0 +1,13 @@
+.container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  padding: .5em;
+  width: 100%;
+}
+
+.updateTag span {
+  font-size: .6em;
+  color: var(--palette-primary-text-6);
+}

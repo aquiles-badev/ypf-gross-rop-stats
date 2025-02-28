@@ -1,57 +1,50 @@
-import { AppHeader } from '@corva/ui/components';
-
-import { DEFAULT_SETTINGS } from './constants';
-import logo from './assets/logo.svg';
+import { AppHeader, EmptyAppView } from '@corva/ui/components';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import styles from './App.css';
+
+import { Content, Footer } from '@/sections';
+import { AppStoreProvider } from '@/shared/context';
+import { AppSettings, Well } from '@/shared/models';
 
 type AppProps = {
   appHeaderProps: {
     [key: string]: any;
-    app: any;
   };
-  isExampleCheckboxChecked?: boolean;
-  rig: { name: string };
-  well: { name: string };
+  well?: Well;
+  onSettingChange: (key: keyof AppSettings, value: any) => void;
 };
 
-function App({
-  appHeaderProps,
-  isExampleCheckboxChecked = DEFAULT_SETTINGS.isExampleCheckboxChecked,
-  rig,
-  well,
-}: AppProps): JSX.Element {
+function AppContent({ appHeaderProps }: AppProps): JSX.Element {
+  if (!appHeaderProps?.app?.settings?.wellId) {
+    return (
+      <div className={styles.container}>
+        <EmptyAppView title="Please select a well" />
+      </div>
+    );
+  }
+
   return (
     <div className={styles.container}>
       <AppHeader {...appHeaderProps} />
-      <div className={styles.content}>
-        <div>
-          <img src={logo} alt="logo" className={styles.logo} />
-          <p>
-            Edit <code>src/App.js</code> and save to reload.
-            <br />
-            <br />
-          </p>
-          <p>
-            Rig: {rig.name}
-            <br />
-            Well: {well.name}
-          </p>
-          <a
-            className="App-link"
-            href="https://reactjs.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Learn React
-          </a>
-        </div>
-        <div>
-          Settings &quot;Example&quot; checkbox is{' '}
-          {isExampleCheckboxChecked ? 'checked' : 'unchecked'}
-        </div>
-      </div>
+      <main className={styles.main}>
+        <Content />
+        <Footer />
+      </main>
     </div>
+  );
+}
+
+function App(props: AppProps): JSX.Element {
+  const queryClient = new QueryClient();
+  console.log(props);
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AppStoreProvider well={props?.well} onSettingChange={props.onSettingChange}>
+        <AppContent {...props} />
+      </AppStoreProvider>
+    </QueryClientProvider>
   );
 }
 
