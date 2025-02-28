@@ -37,7 +37,6 @@ function AppContent({ appHeaderProps }: AppProps): JSX.Element {
 
 function App(props: AppProps): JSX.Element {
   const queryClient = new QueryClient();
-  console.log(props);
 
   return (
     <QueryClientProvider client={queryClient}>
