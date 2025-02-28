@@ -37,7 +37,7 @@ const useGetSectionInfo = (): NetworkHook<SectionInfo[]> => {
   } = useQuery({
     queryKey: ['get-well-metrics', assetId],
     queryFn: () => getWellMetrics(assetId),
-    staleTime: 5 * 60 * 1000,
+    refetchInterval: 5 * 60 * 1000,
   });
 
   const {
@@ -49,7 +49,7 @@ const useGetSectionInfo = (): NetworkHook<SectionInfo[]> => {
   } = useQuery({
     queryKey: ['get-well-sections', assetId],
     queryFn: () => getWellSections(assetId),
-    staleTime: 5 * 60 * 1000,
+    refetchInterval: 5 * 60 * 1000,
   });
 
   const data = useMemo(
