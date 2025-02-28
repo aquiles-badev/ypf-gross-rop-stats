@@ -1,9 +1,10 @@
-import { AppHeader, EmptyAppView } from '@corva/ui/components';
+import { AppHeader } from '@corva/ui/components';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import styles from './App.css';
 
 import { Content, Footer } from '@/sections';
+import { EmptyState } from '@/shared/components';
 import { AppStoreProvider } from '@/shared/context';
 import { AppSettings, Well } from '@/shared/models';
 
@@ -17,11 +18,7 @@ type AppProps = {
 
 function AppContent({ appHeaderProps }: AppProps): JSX.Element {
   if (!appHeaderProps?.app?.settings?.wellId) {
-    return (
-      <div className={styles.container}>
-        <EmptyAppView title="Please select a well" />
-      </div>
-    );
+    return <EmptyState />;
   }
 
   return (

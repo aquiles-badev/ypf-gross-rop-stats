@@ -26,8 +26,8 @@ export type WellSection = {
     bottom_depth: number;
     ur_diameter: number;
     top_depth: number;
-    start_time: number;
-    end_time: number;
+    metrics_start_time: number;
+    metrics_end_time: number;
   };
   _pre_id: number;
   company_id: number;

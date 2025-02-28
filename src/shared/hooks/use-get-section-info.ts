@@ -58,8 +58,8 @@ const useGetSectionInfo = (): NetworkHook<SectionInfo[]> => {
         wellSection: section?.data?.name,
         startDepth: section?.data?.top_depth,
         endDepth: section?.data?.bottom_depth,
-        startTime: section?.data?.start_time,
-        endTime: section?.data?.end_time,
+        startTime: section?.data?.metrics_start_time,
+        endTime: section?.data?.metrics_end_time,
         drilledFeet: metricData.find(
           datum =>
             datum?.data?.key === 'drilled_feet' && datum?.data?.well_section === section?.data?.name
