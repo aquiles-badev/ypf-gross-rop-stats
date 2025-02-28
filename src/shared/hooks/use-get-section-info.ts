@@ -1,5 +1,6 @@
 import { QueryObserverResult, useQuery } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo } from 'react';
+import moment from 'moment';
 
 import { useAppStore } from '@/shared/context';
 import { getWellMetrics, getWellSections } from '@/shared/network';
@@ -86,12 +87,9 @@ const useGetSectionInfo = (): NetworkHook<SectionInfo[]> => {
 
   useEffect(() => {
     if (isSuccess) {
-      const timestamp = metricData?.[0]?.timestamp;
-      if (timestamp) {
-        setTimestamp(timestamp);
-      }
+      setTimestamp(moment().unix());
     }
-  }, [isSuccess, metricData]);
+  }, [isSuccess, metricData, sectionData]);
 
   return { data, isLoading, isError, isSuccess, refetchAll };
 };
