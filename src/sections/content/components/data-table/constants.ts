@@ -55,8 +55,6 @@ export const COLUMNS: Column<SectionInfo>[] = [
     field: 'rop_gross',
     name: 'Gross ROP (m/h)',
     formatValue: data =>
-      isNumber(data?.grossRop)
-        ? convertValue(data?.grossRop * 60, 'fluidVelocity', 'ft/min', 'm/min', 2)
-        : null,
+      isNumber(data?.grossRop) ? convertValue(data?.grossRop, 'speed', 'ft/h', 'm/h', 2) : null,
   },
 ];
