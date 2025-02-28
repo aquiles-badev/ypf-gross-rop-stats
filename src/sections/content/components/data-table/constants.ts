@@ -18,19 +18,19 @@ export const COLUMNS: Column<SectionInfo>[] = [
   },
   {
     field: 'start_depth',
-    name: 'Starting Depth',
+    name: 'Start Depth (m)',
     formatValue: data =>
       isNumber(data?.startDepth) ? convertValue(data?.startDepth, 'length', 'ft', 'm', 2) : null,
   },
   {
     field: 'end_depth',
-    name: 'End Depth',
+    name: 'End Depth (m)',
     formatValue: data =>
       isNumber(data?.endDepth) ? convertValue(data?.endDepth, 'length', 'ft', 'm', 2) : null,
   },
   {
     field: 'start_time',
-    name: 'Starting Time',
+    name: 'Start Time',
     formatValue: data =>
       isNumber(data?.startTime) ? moment.unix(data?.startTime).format(DATETIMEPICKER_FORMAT) : null,
   },
@@ -42,18 +42,18 @@ export const COLUMNS: Column<SectionInfo>[] = [
   },
   {
     field: 'drilled_feet',
-    name: 'Drilled Feet (m)',
+    name: 'Drilled Depth (m)',
     formatValue: data =>
       isNumber(data?.drilledFeet) ? convertValue(data?.drilledFeet, 'length', 'ft', 'm', 2) : null,
   },
   {
     field: 'gross_time',
-    name: 'Gross Time',
+    name: 'Gross Time (h)',
     formatValue: data => (isNumber(data?.grossTime) ? round(data?.grossTime / 3600, 2) : null),
   },
   {
     field: 'rop_gross',
-    name: 'Gross ROP',
+    name: 'Gross ROP (m/min)',
     formatValue: data => (isNumber(data?.grossRop) ? round(data?.grossRop, 2) : null),
   },
 ];
