@@ -2,7 +2,7 @@
 
 import { METRIC_KEYS, METRIC_TYPES, WELL_SECTIONS } from '@/shared/constants';
 
-export type AppSettings = { wellId?: number };
+export type AppSettings = { selectedWellId?: number };
 
 export type Well = {
   id?: string;

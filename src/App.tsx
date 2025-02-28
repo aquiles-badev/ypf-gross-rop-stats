@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import { set } from 'lodash';
 import { AppHeader } from '@corva/ui/components';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -16,14 +18,23 @@ type AppProps = {
   onSettingChange: (key: keyof AppSettings, value: any) => void;
 };
 
-function AppContent({ appHeaderProps }: AppProps): JSX.Element {
-  if (!appHeaderProps?.app?.settings?.wellId) {
+function AppContent({ appHeaderProps, well }: AppProps): JSX.Element {
+  const [headerProps, setHeaderProps] = useState(appHeaderProps);
+
+  useEffect(() => {
+    const wellId = well?.id ? parseInt(well?.id, 10) : null;
+    const hp = { ...headerProps };
+    set(hp, 'app.settings.wellId', wellId);
+    setHeaderProps(hp);
+  }, [well?.id]);
+
+  if (!headerProps?.app?.settings?.wellId) {
     return <EmptyState />;
   }
 
   return (
     <div className={styles.container}>
-      <AppHeader {...appHeaderProps} />
+      <AppHeader {...headerProps} />
       <main className={styles.main}>
         <Content />
         <Footer />
@@ -37,7 +48,7 @@ function App(props: AppProps): JSX.Element {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AppStoreProvider well={props?.well} onSettingChange={props.onSettingChange}>
+      <AppStoreProvider well={props?.well}>
         <AppContent {...props} />
       </AppStoreProvider>
     </QueryClientProvider>

@@ -3,11 +3,10 @@
 import createStore, { StoreApi, UseBoundStore } from 'zustand';
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 
-import type { AppSettings, Well } from '@/shared/models';
+import type { Well } from '@/shared/models';
 
 type AppStoreProps = {
   well?: Well;
-  onSettingChange: (key: keyof AppSettings, value: any) => void;
   children: ReactNode;
 };
 
@@ -20,11 +19,7 @@ type AppStore = {
 
 const AppStoreContext = createContext(null);
 
-export const AppStoreProvider = ({
-  children,
-  well,
-  onSettingChange,
-}: AppStoreProps): JSX.Element => {
+export const AppStoreProvider = ({ children, well }: AppStoreProps): JSX.Element => {
   const [store] = useState(() =>
     createStore<AppStore>(set => ({
       assetId: well?.asset_id,
@@ -38,7 +33,6 @@ export const AppStoreProvider = ({
 
   useEffect(() => {
     setAssetId(well?.asset_id);
-    onSettingChange('wellId', well?.id ? parseInt(well?.id, 10) : null);
   }, [well?.asset_id]);
 
   return <AppStoreContext.Provider value={store}>{children}</AppStoreContext.Provider>;
