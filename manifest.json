@@ -24,7 +24,7 @@
     "ui": {
       "initial_size": {
         "w": 6,
-        "h": 4
+        "h": 20
       },
       "multi_rig": false,
       "full_screen_report": false
