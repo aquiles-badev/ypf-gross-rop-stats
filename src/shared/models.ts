@@ -28,6 +28,10 @@ export type WellSection = {
     top_depth: number;
     metrics_start_time: number;
     metrics_end_time: number;
+    start_time: number;
+    end_time: number;
+    start_time_manual_override?: number;
+    end_time_manual_override?: number;
   };
   _pre_id: number;
   company_id: number;
